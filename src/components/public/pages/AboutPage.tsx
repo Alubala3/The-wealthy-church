@@ -65,10 +65,13 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate }) => {
 
             <div className="prose text-slate-700 text-sm sm:text-base leading-relaxed space-y-4">
               <p>
-                Apostle Walter Epie is a commissioned servant of Jesus Christ with an apostolic mandate to awaken, empower, and establish believers in their God-ordained wealth, spiritual dominion, and purposeful living.
+                Apostle Walter Epie is the Founder and Senior Pastor of THE WEALTHY CHURCH INTERNATIONAL and serves as the National Prayer Director of the Cameroon Kingdom Prayer Network.
               </p>
               <p>
-                Headquartered in Mankon Che Street, Bamenda, Northwest Region of Cameroon, Apostle Walter Epie's teachings combine deep scriptural exegesis, prophetic insight, and practical wisdom for personal and kingdom transformation.
+                With a divine calling to raise a generation of prayer believers, his ministry is marked by passionate preaching, prophetic ministry, and unwavering commitment to revival. Through his leadership, countless lives have experienced healing, transformation, and a renewed passion for Jesus Christ.
+              </p>
+              <p>
+                Together with Pastor Brendaline Epie Akwani, they continue to serve God's people with humility, excellence, and love.
               </p>
               <blockquote className="p-4 bg-[#F8F5FB] border-l-4 border-[#D4AF37] rounded-r-2xl font-serif italic text-[#5A2675] font-semibold">
                 "{homepage.themeScripture.verse}" — {homepage.themeScripture.reference}

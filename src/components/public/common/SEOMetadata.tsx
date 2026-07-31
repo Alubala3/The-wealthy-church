@@ -66,7 +66,43 @@ export const SEOMetadata: React.FC<SEOMetadataProps> = ({
       }
       ogImageTag.setAttribute('content', imgUrl);
     }
+
+    // Inject Schema.org JSON-LD Structured Data for Church
+    let jsonLdScript = document.getElementById('json-ld-church-schema');
+    if (!jsonLdScript) {
+      jsonLdScript = document.createElement('script');
+      jsonLdScript.id = 'json-ld-church-schema';
+      jsonLdScript.setAttribute('type', 'application/ld+json');
+      document.head.appendChild(jsonLdScript);
+    }
+
+    const schemaData = {
+      '@context': 'https://schema.org',
+      '@type': 'Church',
+      'name': settings.churchName || 'THE WEALTHY CHURCH INTERNATIONAL',
+      'description': metaDesc,
+      'url': window.location.origin,
+      'telephone': settings.contactInfo?.phonePrimary || '+237600000000',
+      'email': settings.contactInfo?.email || 'contact@thewealthychurch.org',
+      'founder': {
+        '@type': 'Person',
+        'name': settings.seniorPastor || 'Apostle Walter Epie',
+        'jobTitle': 'Lead Pastor / Founder',
+      },
+      'address': {
+        '@type': 'PostalAddress',
+        'streetAddress': settings.contactInfo?.street || 'Bamenda City Centre',
+        'addressLocality': settings.contactInfo?.city || 'Bamenda',
+        'addressRegion': settings.contactInfo?.region || 'North West',
+        'addressCountry': settings.contactInfo?.country || 'Cameroon',
+      },
+      'logo': settings.logoUrl || undefined,
+      'sameAs': settings.socialMediaSection ? [] : undefined,
+    };
+
+    jsonLdScript.textContent = JSON.stringify(schemaData, null, 2);
   }, [title, description, keywords, ogImage, settings]);
 
   return null;
 };
+

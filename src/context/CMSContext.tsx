@@ -133,7 +133,7 @@ interface CMSContextType {
   resetToDefaultSeedData: () => void;
 }
 
-const STORAGE_PREFIX = 'wealthy_church_cms_';
+const STORAGE_PREFIX = 'wealthy_church_cms_v2_';
 
 function loadFromStorage<T>(key: string, fallback: T): T {
   try {

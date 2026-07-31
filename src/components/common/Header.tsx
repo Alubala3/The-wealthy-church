@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { useCMS } from '../../context/CMSContext';
 import { useAuth } from '../../context/AuthContext';
-import { Search, Radio, Shield, Menu, X, Phone, MapPin } from 'lucide-react';
+import { Search, Radio, Shield, Menu, X, Phone, MapPin, ChevronDown } from 'lucide-react';
 
 interface HeaderProps {
   onOpenSearch: () => void;
@@ -19,6 +19,8 @@ export const Header: React.FC<HeaderProps> = ({
   const { settings, liveStream, socialLinks } = useCMS();
   const { user } = useAuth();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [aboutDropdownOpen, setAboutDropdownOpen] = useState(false);
+  const [mediaDropdownOpen, setMediaDropdownOpen] = useState(false);
 
   // Social links for header
   const headerSocials = socialLinks.filter((s) => s.enabled && s.locations.includes('header'));
@@ -63,7 +65,7 @@ export const Header: React.FC<HeaderProps> = ({
         {/* Brand Identity */}
         <div
           onClick={() => onNavigatePublic('#home')}
-          className="flex items-center space-x-3 cursor-pointer group"
+          className="flex items-center space-x-3 cursor-pointer group shrink-0"
         >
           <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-[#5A2675] to-[#3B174F] flex items-center justify-center text-[#D4AF37] font-black text-xl shadow-md group-hover:scale-105 transition transform border border-[#D4AF37]/30">
             W
@@ -78,26 +80,135 @@ export const Header: React.FC<HeaderProps> = ({
           </div>
         </div>
 
-        {/* Navigation Items (Desktop) */}
+        {/* Clean Streamlined Navigation Items (Desktop) */}
         <nav className="hidden lg:flex items-center space-x-6 text-sm font-semibold text-slate-700">
-          {settings.navigation.slice(0, 8).map((item) => (
-            <a
-              key={item.id}
-              href={item.path}
-              onClick={(e) => {
-                e.preventDefault();
-                onNavigatePublic(item.path);
-              }}
-              className="hover:text-[#5A2675] transition py-1 relative group"
+          <a
+            href="#home"
+            onClick={(e) => { e.preventDefault(); onNavigatePublic('#home'); }}
+            className="hover:text-[#5A2675] transition py-1 relative group"
+          >
+            Home
+            <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-[#D4AF37] group-hover:w-full transition-all duration-300" />
+          </a>
+
+          {/* About Dropdown */}
+          <div
+            className="relative"
+            onMouseEnter={() => setAboutDropdownOpen(true)}
+            onMouseLeave={() => setAboutDropdownOpen(false)}
+          >
+            <button
+              onClick={() => onNavigatePublic('#welcome')}
+              className="flex items-center space-x-1 hover:text-[#5A2675] transition py-1 relative group"
             >
-              {item.label}
-              <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-[#D4AF37] group-hover:w-full transition-all duration-300" />
-            </a>
-          ))}
+              <span>About</span>
+              <ChevronDown size={14} className={`transition-transform duration-200 ${aboutDropdownOpen ? 'rotate-180 text-[#5A2675]' : ''}`} />
+            </button>
+            {aboutDropdownOpen && (
+              <div className="absolute top-full left-0 w-48 bg-white rounded-2xl shadow-xl border border-slate-100 py-2 space-y-1 animate-in fade-in slide-in-from-top-2 duration-200 z-50">
+                <a
+                  href="#welcome"
+                  onClick={(e) => { e.preventDefault(); onNavigatePublic('#welcome'); setAboutDropdownOpen(false); }}
+                  className="block px-4 py-2 text-xs font-bold text-slate-800 hover:bg-purple-50 hover:text-[#5A2675] rounded-xl mx-1"
+                >
+                  About & Vision
+                </a>
+                <a
+                  href="#ministries"
+                  onClick={(e) => { e.preventDefault(); onNavigatePublic('#ministries'); setAboutDropdownOpen(false); }}
+                  className="block px-4 py-2 text-xs font-bold text-slate-800 hover:bg-purple-50 hover:text-[#5A2675] rounded-xl mx-1"
+                >
+                  Our Ministries
+                </a>
+                <a
+                  href="#gallery"
+                  onClick={(e) => { e.preventDefault(); onNavigatePublic('#gallery'); setAboutDropdownOpen(false); }}
+                  className="block px-4 py-2 text-xs font-bold text-slate-800 hover:bg-purple-50 hover:text-[#5A2675] rounded-xl mx-1"
+                >
+                  Photo Gallery
+                </a>
+              </div>
+            )}
+          </div>
+
+          {/* Media & Word Dropdown */}
+          <div
+            className="relative"
+            onMouseEnter={() => setMediaDropdownOpen(true)}
+            onMouseLeave={() => setMediaDropdownOpen(false)}
+          >
+            <button
+              onClick={() => onNavigatePublic('#sermons')}
+              className="flex items-center space-x-1 hover:text-[#5A2675] transition py-1 relative group"
+            >
+              <span>Word & Media</span>
+              <ChevronDown size={14} className={`transition-transform duration-200 ${mediaDropdownOpen ? 'rotate-180 text-[#5A2675]' : ''}`} />
+            </button>
+            {mediaDropdownOpen && (
+              <div className="absolute top-full left-0 w-48 bg-white rounded-2xl shadow-xl border border-slate-100 py-2 space-y-1 animate-in fade-in slide-in-from-top-2 duration-200 z-50">
+                <a
+                  href="#sermons"
+                  onClick={(e) => { e.preventDefault(); onNavigatePublic('#sermons'); setMediaDropdownOpen(false); }}
+                  className="block px-4 py-2 text-xs font-bold text-slate-800 hover:bg-purple-50 hover:text-[#5A2675] rounded-xl mx-1"
+                >
+                  Sermon Library
+                </a>
+                <a
+                  href="#devotional"
+                  onClick={(e) => { e.preventDefault(); onNavigatePublic('#devotional'); setMediaDropdownOpen(false); }}
+                  className="block px-4 py-2 text-xs font-bold text-slate-800 hover:bg-purple-50 hover:text-[#5A2675] rounded-xl mx-1"
+                >
+                  Daily Devotionals
+                </a>
+                <a
+                  href="#live-stream"
+                  onClick={(e) => { e.preventDefault(); onNavigatePublic('#live-stream'); setMediaDropdownOpen(false); }}
+                  className="block px-4 py-2 text-xs font-bold text-slate-800 hover:bg-purple-50 hover:text-[#5A2675] rounded-xl mx-1"
+                >
+                  Live Stream Sanctuary
+                </a>
+              </div>
+            )}
+          </div>
+
+          <a
+            href="#events"
+            onClick={(e) => { e.preventDefault(); onNavigatePublic('#events'); }}
+            className="hover:text-[#5A2675] transition py-1 relative group"
+          >
+            Events
+            <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-[#D4AF37] group-hover:w-full transition-all duration-300" />
+          </a>
+
+          <a
+            href="#giving"
+            onClick={(e) => { e.preventDefault(); onNavigatePublic('#giving'); }}
+            className="hover:text-[#5A2675] transition py-1 relative group"
+          >
+            Give
+            <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-[#D4AF37] group-hover:w-full transition-all duration-300" />
+          </a>
+
+          <a
+            href="#contact"
+            onClick={(e) => { e.preventDefault(); onNavigatePublic('#contact'); }}
+            className="hover:text-[#5A2675] transition py-1 relative group"
+          >
+            Contact
+            <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-[#D4AF37] group-hover:w-full transition-all duration-300" />
+          </a>
         </nav>
 
         {/* Action Controls */}
         <div className="flex items-center space-x-2 sm:space-x-3">
+          {/* Prayer Request Quick Action */}
+          <button
+            onClick={() => onNavigatePublic('#contact')}
+            className="hidden sm:flex items-center space-x-1 px-3 py-1.5 bg-[#5A2675] hover:bg-[#431c57] text-[#D4AF37] border border-[#D4AF37]/30 rounded-full text-xs font-bold transition shadow-sm"
+          >
+            <span>🙏 Prayer Request</span>
+          </button>
+
           {/* Live Indicator */}
           {liveStream.isLive && (
             <a
