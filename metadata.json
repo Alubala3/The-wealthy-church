@@ -1,0 +1,6 @@
+{
+  "name": "THE WEALTHY CHURCH INTERNATIONAL - CMS",
+  "description": "Production-ready Church Content Management System and public portal for The Wealthy Church International (Apostle Walter Epie - Bamenda, Cameroon). Powered by Firebase Firestore, Auth, and React.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

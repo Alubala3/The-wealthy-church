@@ -1,0 +1,114 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    
+    // Helper functions
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    function getUserData() {
+      return get(/databases/$(database)/documents/users/$(request.auth.uid)).data;
+    }
+
+    function isSuperAdmin() {
+      return isAuthenticated() && (
+        getUserData().role == 'super_admin' || 
+        getUserData().role == 'Super Admin' ||
+        request.auth.token.email == 'agreengraphics26@gmail.com'
+      );
+    }
+
+    function isEditorOrAdmin() {
+      return isAuthenticated() && (
+        isSuperAdmin() || 
+        getUserData().role == 'editor' || 
+        getUserData().role == 'Editor/Pastor' ||
+        getUserData().role == 'media_team' ||
+        getUserData().role == 'Media Team'
+      );
+    }
+
+    // Public collections read permissions
+    match /homepage/{docId} {
+      allow read: if true;
+      allow write: if isEditorOrAdmin();
+    }
+
+    match /site_config/{docId} {
+      allow read: if true;
+      allow write: if isEditorOrAdmin();
+    }
+
+    match /website_settings/{docId} {
+      allow read: if true;
+      allow write: if isEditorOrAdmin();
+    }
+
+    match /sermons/{docId} {
+      allow read: if true;
+      allow write: if isEditorOrAdmin();
+    }
+
+    match /devotionals/{docId} {
+      allow read: if true;
+      allow write: if isEditorOrAdmin();
+    }
+
+    match /events/{docId} {
+      allow read: if true;
+      allow write: if isEditorOrAdmin();
+    }
+
+    match /ministries/{docId} {
+      allow read: if true;
+      allow write: if isEditorOrAdmin();
+    }
+
+    match /gallery/{docId} {
+      allow read: if true;
+      allow write: if isEditorOrAdmin();
+    }
+
+    match /live_stream/{docId} {
+      allow read: if true;
+      allow write: if isEditorOrAdmin();
+    }
+
+    match /giving_methods/{docId} {
+      allow read: if true;
+      allow write: if isEditorOrAdmin();
+    }
+
+    match /social_media/{docId} {
+      allow read: if true;
+      allow write: if isEditorOrAdmin();
+    }
+
+    match /testimonies/{docId} {
+      allow read: if true;
+      allow create: if true; // Public can submit testimonies
+      allow update, delete: if isEditorOrAdmin();
+    }
+
+    // Public Form Submissions
+    match /contact_messages/{docId} {
+      allow read: if isEditorOrAdmin();
+      allow create: if true; // Public form submission
+      allow update, delete: if isEditorOrAdmin();
+    }
+
+    match /prayer_requests/{docId} {
+      allow read: if isEditorOrAdmin();
+      allow create: if true; // Public form submission
+      allow update, delete: if isEditorOrAdmin();
+    }
+
+    // User Profile Access
+    match /users/{userId} {
+      allow read: if isAuthenticated();
+      allow create, update: if isAuthenticated() && (request.auth.uid == userId || isSuperAdmin());
+      allow delete: if isSuperAdmin();
+    }
+  }
+}
